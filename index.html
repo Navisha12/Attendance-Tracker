@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+
+  <title>Attendly | Attendance Tracker</title>
+  <meta name="description" content="A personal semester attendance tracker.">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">A</div>
+      <div>
+        <h2>Attendly</h2>
+        <small>Personal tracker</small>
+      </div>
+    </div>
+
+    <p class="menu-label">MENU</p>
+
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+      <button class="nav-btn" data-page="subjects">▤ Subjects</button>
+      <button class="nav-btn" data-page="history">◷ History</button>
+      <button class="nav-btn" data-page="calendar">▦ Calendar</button>
+      <button class="nav-btn" data-page="timetable">▣ Timetable</button>
+      <button class="nav-btn" data-page="reports">▥ Monthly Reports</button>
+      <button class="nav-btn" data-page="backup">⇧ Backup & Settings</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <small>Attendance target</small>
+      <h2>75%</h2>
+      <p>Stay consistent. Stay on track.</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">Dashboard</h1>
+        <p id="today-date"></p>
+      </div>
+      <span class="profile">A</span>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+
+      <div class="welcome">
+        <div>
+          <h2>Your attendance overview</h2>
+          <p>Keep track of your college attendance.</p>
+        </div>
+        <button class="primary-btn" onclick="showPage('subjects')">
+          + Add subject
+        </button>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <p>Overall attendance</p>
+          <h2 id="overall-percent">0%</h2>
+          <small>Across all subjects</small>
+        </div>
+
+        <div class="stat-card">
+          <p>Total classes</p>
+          <h2 id="total-classes">0</h2>
+          <small>Conducted so far</small>
+        </div>
+
+        <div class="stat-card">
+          <p>Classes attended</p>
+          <h2 id="attended-classes">0</h2>
+          <small>Present records</small>
+        </div>
+
+        <div class="stat-card">
+          <p>Total subjects</p>
+          <h2 id="total-subjects">0</h2>
+          <small>Active subjects</small>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Subject attendance</h2>
+          <p>Your individual subject performance</p>
+        </div>
+        <button class="secondary-btn" onclick="showPage('subjects')">
+          View all
+        </button>
+      </div>
+
+      <div id="dashboard-subjects" class="subject-grid"></div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Quick attendance</h2>
+          <p>Record each lecture separately. You can add multiple classes for the same subject.</p>
+        </div>
+      </div>
+
+      <div class="panel quick-panel">
+        <label for="attendance-date">Attendance date</label>
+        <input type="date" id="attendance-date">
+
+        <div id="quick-subjects"></div>
+      </div>
+
+    </section>
+
+    <!-- SUBJECTS -->
+    <section id="subjects" class="page">
+
+      <div class="section-heading">
+        <div>
+          <h2>Manage subjects</h2>
+          <p>Add and manage your college subjects.</p>
+        </div>
+      </div>
+
+      <form id="subject-form" class="panel form-panel">
+        <h3>Add a new subject</h3>
+
+        <div class="form-row">
+          <input
+            type="text"
+            id="subject-name"
+            placeholder="Subject name"
+            required
+          >
+
+          <button class="primary-btn" type="submit">
+            Add subject
+          </button>
+        </div>
+      </form>
+
+      <div id="all-subjects" class="subject-grid"></div>
+
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="page">
+
+      <div class="section-heading">
+        <div>
+          <h2>Attendance history</h2>
+          <p>See all your attendance records.</p>
+        </div>
+      </div>
+
+      <div class="panel filters">
+        <select id="history-filter">
+          <option value="all">All subjects</option>
+        </select>
+
+        <input type="month" id="history-month">
+      </div>
+
+      <div class="panel">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="history-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar" class="page">
+
+      <div class="section-heading">
+        <div>
+          <h2>Attendance calendar</h2>
+          <p>See your recorded attendance by date.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="calendar-header">
+          <button class="secondary-btn" id="prev-month">←</button>
+          <h3 id="calendar-month"></h3>
+          <button class="secondary-btn" id="next-month">→</button>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="legend">
+          <span>● Present</span>
+          <span>● Absent</span>
+          <span>● No records</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 id="selected-date-title">Selected date</h3>
+        <div id="calendar-records"></div>
+      </div>
+
+    </section>
+
+    <!-- TIMETABLE -->
+    <section id="timetable" class="page">
+
+      <div class="section-heading">
+        <div>
+          <h2>My timetable</h2>
+          <p>Manage your weekly class schedule.</p>
+        </div>
+      </div>
+
+      <form id="timetable-form" class="panel form-panel">
+        <h3>Add a class</h3>
+
+        <div class="form-grid">
+
+          <select id="timetable-subject" required>
+            <option value="">Select subject</option>
+          </select>
+
+          <select id="timetable-day" required>
+            <option value="">Select day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+          </select>
+
+          <input type="time" id="class-start" required>
+          <input type="time" id="class-end" required>
+
+          <button class="primary-btn" type="submit">
+            Add to timetable
+          </button>
+
+        </div>
+      </form>
+
+      <div id="timetable-list" class="panel"></div>
+
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="page">
+
+      <div class="section-heading">
+        <div>
+          <h2>Monthly reports</h2>
+          <p>Analyse your attendance month by month.</p>
+        </div>
+      </div>
+
+      <div class="panel filters">
+        <label for="report-month">Select month</label>
+        <input type="month" id="report-month">
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p>Monthly attendance</p>
+          <h2 id="monthly-percent">0%</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Classes conducted</p>
+          <h2 id="monthly-total">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Classes attended</p>
+          <h2 id="monthly-present">0</h2>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Subject-wise monthly report</h3>
+        <div id="monthly-subjects"></div>
+      </div>
+
+    </section>
+
+
+    <!-- BACKUP & SETTINGS -->
+    <section id="backup" class="page">
+      <div class="section-heading">
+        <div>
+          <h2>Backup & settings</h2>
+          <p>Protect your semester records and keep your tracker organised.</p>
+        </div>
+      </div>
+
+      <div class="backup-grid">
+        <div class="panel backup-card">
+          <div class="backup-icon">↓</div>
+          <h3>Export a backup</h3>
+          <p>Download your subjects, attendance history, timetable and semester name into one backup file.</p>
+          <button class="primary-btn" type="button" onclick="exportBackup()">Download backup</button>
+        </div>
+
+        <div class="panel backup-card">
+          <div class="backup-icon">↑</div>
+          <h3>Restore a backup</h3>
+          <p>Choose a backup JSON file to restore your records. Restoring replaces the data currently in this browser.</p>
+          <label class="file-label" for="backup-file">Choose backup file</label>
+          <input type="file" id="backup-file" accept=".json,application/json">
+        </div>
+      </div>
+
+      <div class="panel semester-panel">
+        <div>
+          <h3>Current semester</h3>
+          <p>Give this attendance record a name, such as BCA Semester 4.</p>
+        </div>
+        <div class="semester-controls">
+          <input type="text" id="semester-name" maxlength="60" placeholder="e.g. BCA Semester 4">
+          <button class="primary-btn" type="button" onclick="saveSemesterName()">Save semester</button>
+        </div>
+      </div>
+
+      <div class="panel backup-note">
+        <strong>Important: Your data is stored in this browser.</strong>
+        <p>Export a backup regularly and keep a copy somewhere safe, such as Google Drive or your computer. Clearing browser data can erase the attendance stored on this device. Importing a backup replaces the current records.</p>
+      </div>
+    </section>
+
+    <footer>
+      Made for myself. Built with HTML, CSS and JavaScript.
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

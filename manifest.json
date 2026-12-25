@@ -1,0 +1,19 @@
+
+{
+  "name": "My Attendance Tracker",
+  "short_name": "Attendly",
+  "description": "My personal college attendance tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#172554",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
